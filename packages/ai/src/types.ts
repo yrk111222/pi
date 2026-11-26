@@ -116,6 +116,7 @@ export type KnownProvider =
 	| "minimax-cn"
 	| "moonshotai"
 	| "moonshotai-cn"
+	| "modelscope"
 	| "huggingface"
 	| "fireworks"
 	| "together"

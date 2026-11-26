@@ -51,6 +51,7 @@ This table covers providers with a single primary API-key variable. Providers th
 | Hugging Face | `HF_TOKEN` |
 | Fireworks | `FIREWORKS_API_KEY` |
 | Together AI | `TOGETHER_API_KEY` |
+| ModelScope | `MODELSCOPE_API_KEY` |
 | Baseten | `BASETEN_API_KEY` |
 | Kimi For Coding | `KIMI_API_KEY` |
 | Meta | `META_API_KEY` |
