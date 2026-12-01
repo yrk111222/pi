@@ -170,7 +170,7 @@ export default defineProvider({
 				xhigh: null,
 				max: "max",
 			},
-			input: ["text", "image"],
+			input: ["text"],
 			cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 			contextWindow: 1048576,
 			maxTokens: 393216,

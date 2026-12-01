@@ -53,16 +53,20 @@ describe("ModelScope models", () => {
 		expect(glm52.contextWindow).toBe(1048576);
 	});
 
-	it("registers the served DeepSeek V4 checkpoints", () => {
-		for (const id of ["deepseek-ai/DeepSeek-V4-Pro-0813", "deepseek-ai/DeepSeek-V4.1-Flash-1017"] as const) {
-			const model = getModel("modelscope", id);
-			expect(model).toBeDefined();
-			expect(model.reasoning).toBe(true);
-			expect(model.contextWindow).toBe(1048576);
-			if (id === "deepseek-ai/DeepSeek-V4.1-Flash-1017") {
-				expect(model.input).toEqual(["text", "image"]);
-			}
-		}
+	it("registers DeepSeek V4 Pro 0813 as a text-only checkpoint", () => {
+		const model = getModel("modelscope", "deepseek-ai/DeepSeek-V4-Pro-0813");
+		expect(model).toBeDefined();
+		expect(model.reasoning).toBe(true);
+		expect(model.input).toEqual(["text"]);
+		expect(model.contextWindow).toBe(1048576);
+	});
+
+	it("registers DeepSeek V4.1 Flash 1017 with image input", () => {
+		const model = getModel("modelscope", "deepseek-ai/DeepSeek-V4.1-Flash-1017");
+		expect(model).toBeDefined();
+		expect(model.reasoning).toBe(true);
+		expect(model.input).toEqual(["text", "image"]);
+		expect(model.contextWindow).toBe(1048576);
 	});
 
 	it("registers non-reasoning models without thinking levels", () => {
