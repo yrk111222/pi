@@ -94,7 +94,7 @@ function qwenEffortModel(
 		baseUrl: "https://api-inference.modelscope.cn/v1",
 		reasoning: true,
 		thinkingLevelMap: QWEN_EFFORT_LEVELS,
-		input: ["text"],
+		input: ["text", "image"],
 		cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 		contextWindow,
 		maxTokens,
@@ -105,13 +105,19 @@ function qwenEffortModel(
 export default defineProvider({
 	id: "modelscope",
 	models: () => [
-		// Qwen3.8 (context 262144 per config.json; reasoning 262144 + answer
-		// 131072 per the model card's "Adequate Output Length" guidance).
-		qwenEffortModel("Qwen/Qwen3.8-27B", "Qwen3.8 27B", 262144, 393216),
+		// Qwen3.8 (context 262144 per config.json; output 131072 per the
+		// canonical alibaba/qwen3.8-27b lab entry on models.dev — the card's
+		// Best Practices recommend 131072 final-response tokens with 262144
+		// reasoning when the framework caps them separately).
+		// Image and video input live-tested 2026-12-01 (base64 data URL, the
+		// wire format pi sends; pi's input vocabulary has no video, so only
+		// image is declared). The gateway rejects images shorter than 10 px
+		// on any edge.
+		qwenEffortModel("Qwen/Qwen3.8-27B", "Qwen3.8 27B", 262144, 131072),
 		qwenEffortModel("Qwen/Qwen3.8-Flash-Next", "Qwen3.8 Flash Next", 262144, 131072),
 		// Qwen3.5 (context 262144 per config.json; output per the 3.5 series
 		// model card's 8-64K reasoning + 16-32K answer guidance, capped at the
-		// context window).
+		// context window). Image input live-tested 2026-12-01 (Qwen/Qwen3.5-27B).
 		qwenEffortModel("Qwen/Qwen3.5-27B", "Qwen3.5 27B", 262144, 65536),
 		qwenEffortModel("Qwen/Qwen3.5-35B-A3B", "Qwen3.5 35B A3B", 262144, 65536),
 		qwenEffortModel("Qwen/Qwen3.5-122B-A10B", "Qwen3.5 122B A10B", 262144, 65536),
@@ -164,7 +170,7 @@ export default defineProvider({
 				xhigh: null,
 				max: "max",
 			},
-			input: ["text"],
+			input: ["text", "image"],
 			cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 			contextWindow: 1048576,
 			maxTokens: 393216,
@@ -186,7 +192,9 @@ export default defineProvider({
 				xhigh: null,
 				max: "max",
 			},
-			input: ["text"],
+			// Image input live-tested 2026-12-01 (base64 data URL, the wire
+			// format pi sends).
+			input: ["text", "image"],
 			cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 			contextWindow: 1048576,
 			maxTokens: 393216,

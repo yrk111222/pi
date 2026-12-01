@@ -21,8 +21,9 @@ describe("ModelScope models", () => {
 		expect(model.provider).toBe("modelscope");
 		expect(model.baseUrl).toBe("https://api-inference.modelscope.cn/v1");
 		expect(model.reasoning).toBe(true);
-		expect(model.input).toEqual(["text"]);
+		expect(model.input).toEqual(["text", "image"]);
 		expect(model.contextWindow).toBe(262144);
+		expect(model.maxTokens).toBe(131072);
 	});
 
 	it("registers the Qwen3.5 family with effort levels", () => {
@@ -36,6 +37,7 @@ describe("ModelScope models", () => {
 			const model = getModel("modelscope", id);
 			expect(model).toBeDefined();
 			expect(model.reasoning).toBe(true);
+			expect(model.input).toEqual(["text", "image"]);
 			expect(model.contextWindow).toBe(262144);
 			expect(model.thinkingLevelMap).toMatchObject({ off: "off", low: "low", medium: "medium", xhigh: "xhigh" });
 		}
@@ -57,6 +59,9 @@ describe("ModelScope models", () => {
 			expect(model).toBeDefined();
 			expect(model.reasoning).toBe(true);
 			expect(model.contextWindow).toBe(1048576);
+			if (id === "deepseek-ai/DeepSeek-V4.1-Flash-1017") {
+				expect(model.input).toEqual(["text", "image"]);
+			}
 		}
 	});
 
