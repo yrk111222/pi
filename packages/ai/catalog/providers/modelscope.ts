@@ -115,6 +115,9 @@ export default defineProvider({
 		// on any edge.
 		qwenEffortModel("Qwen/Qwen3.8-27B", "Qwen3.8 27B", 262144, 131072),
 		qwenEffortModel("Qwen/Qwen3.8-Flash-Next", "Qwen3.8 Flash Next", 262144, 131072),
+		// Qwen4 (context 1048576 per config.json; image input live-tested
+		// 2026-12-16). Effort verified live (low honoured).
+		qwenEffortModel("Qwen/Qwen4-35B-A3B", "Qwen4 35B A3B", 1048576, 131072),
 		// Qwen3.5 (context 262144 per config.json; output per the 3.5 series
 		// model card's 8-64K reasoning + 16-32K answer guidance, capped at the
 		// context window). Image input live-tested 2026-12-01 (Qwen/Qwen3.5-27B).
